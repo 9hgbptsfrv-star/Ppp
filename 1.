@@ -1,0 +1,51 @@
+
+using Toybox.Application;
+using Toybox.Graphics;
+using Toybox.WatchUi;
+
+class PankaPhotoGalleryApp extends Application.AppBase {
+
+    function initialize() {
+        AppBase.initialize();
+    }
+
+    function getInitialView() {
+        return [ new PankaPhotoGalleryView() ];
+    }
+}
+
+class PankaPhotoGalleryView extends WatchUi.View {
+
+    function initialize() {
+        View.initialize();
+    }
+
+    function onUpdate(dc) {
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+
+        dc.drawText(
+            dc.getWidth() / 2,
+            85,
+            Graphics.FONT_LARGE,
+            "PANKA",
+            Graphics.TEXT_JUSTIFY_CENTER
+        );
+
+        dc.drawText(
+            dc.getWidth() / 2,
+            135,
+            Graphics.FONT_MEDIUM,
+            "PHOTO GALLERY",
+            Graphics.TEXT_JUSTIFY_CENTER
+        );
+
+        dc.drawText(
+            dc.getWidth() / 2,
+            205,
+            Graphics.FONT_SMALL,
+            "Your photos are coming!",
+            Graphics.TEXT_JUSTIFY_CENTER
+        );
+    }
+}
